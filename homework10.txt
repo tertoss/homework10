@@ -1,0 +1,39 @@
+#1 Задание
+def get_year_word(age):
+    if 11 <= age % 100 <= 14:
+        return "лет"
+    elif age % 10 == 1:
+        return "год"
+    elif 2 <= age % 10 <= 4:
+        return "года"
+    else:
+        return "лет"
+
+pets = {}
+
+n = int(input("Сколько питомцев хотите добавить? "))
+
+for _ in range(n):
+    name = input("Введите имя питомца: ")
+    kind = input("Введите вид питомца: ")
+    age = int(input("Введите возраст питомца: "))
+    owner = input("Введите имя владельца: ")
+
+    pets[name] = {
+        "Вид питомца": kind,
+        "Возраст питомца": age,
+        "Имя владельца": owner
+    }
+
+for pet_name in pets.keys():
+    pet_info = pets[pet_name]
+    age = pet_info["Возраст питомца"]
+    year_word = get_year_word(age)
+    print(f'Это {pet_info["Вид питомца"]} по кличке "{pet_name}". Возраст питомца: {age} {year_word}. Имя владельца: {pet_info["Имя владельца"]}.')
+#2 Задание
+my_dict = {}
+
+for x in range(10, -6, -1):  # от 10 до -5 включительно, с шагом -1
+    my_dict[x] = x ** x
+
+print(my_dict)
